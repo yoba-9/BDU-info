@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BDU-Info | University Clubs Platform</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="index.css">
+    <script defer src="script.js"></script>
+</head>
+<body>
+    <!-- Login Required Overlay -->
+    <div class="login-required" id="loginRequired">
+        <i class="fas fa-lock"></i>
+        <h2>Login Required</h2>
+        <p>Please login to access BDU-Info and connect with university clubs, events, and activities.</p>
+        <button class="btn btn-primary" onclick="showLoginPage()" style="width: auto; padding: 12px 30px;">Go to Login</button>
+    </div>
+    
+    <!-- Login Page (shown by default) -->
+    <div class="login-container" id="loginPage">
+        <div class="login-left">
+            <h1>Welcome to BDU-Info</h1>
+            <ul>
+                <li><i class="fas fa-users"></i> Connect with all university clubs</li>
+                <li><i class="fas fa-bullhorn"></i> Stay updated with campus events</li>
+                <li><i class="fas fa-calendar-alt"></i> Never miss important dates</li>
+                <li><i class="fas fa-comments"></i> Engage with your community</li>
+            </ul>
+        </div>
+        <div class="login-right">
+            <div class="login-form">
+                <h2>Login to BDU-Info</h2>
+                <form id="loginForm">
+                    <div class="form-group">
+                        <label for="loginEmail">Email or Username</label>
+                        <input type="text" id="loginEmail" placeholder="Enter your email or username" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </div>
+                    
+                    <div class="login-separator">
+                        <span>or</span>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="button" id="registerBtn" class="btn btn-outline">Create Account</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Main App (shown after login) -->
+    <div class="container app-container" id="appContainer">
+        <!-- Mobile Header -->
+        <div class="mobile-header">
+            <div class="logo">
+                <i class="fas fa-university"></i>
+                <h1>BDU-<span>Info</span></h1>
+            </div>
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Overlay for sidebar on mobile -->
+        <div class="overlay" id="sidebarOverlay"></div>
+        
+        <!-- Left Sidebar -->
+        <div class="sidebar" id="sidebar">
+            <div class="logo">
+                <i class="fas fa-university"></i>
+                <h1>BDU-<span>Info</span></h1>
+            </div>
+            
+            <ul class="nav-menu">
+                <li><a href="#" class="active" data-page="home"><i class="fas fa-home"></i> <span>Home</span></a></li>
+                <li><a href="#" data-page="explore"><i class="fas fa-hashtag"></i> <span>Explore</span></a></li>
+                <li><a href="#" data-page="notifications"><i class="fas fa-bell"></i> <span>Notifications</span></a></li>
+                <li><a href="#" data-page="messages"><i class="fas fa-envelope"></i> <span>Messages</span></a></li>
+                <li><a href="#" data-page="bookmarks"><i class="fas fa-bookmark"></i> <span>Bookmarks</span></a></li>
+                <li><a href="#" data-page="clubs"><i class="fas fa-users"></i> <span>Clubs</span></a></li>
+                <li><a href="#" data-page="profile"><i class="fas fa-user"></i> <span>Profile</span></a></li>
+                <li><a href="#" data-page="more"><i class="fas fa-ellipsis-h"></i> <span>More</span></a></li>
+            </ul>
+            
+            <button class="tweet-btn" id="createPostBtn"><span>+ New Post</span></button>
+            
+            <div class="user-profile" id="userProfile">
+                <div class="user-avatar" id="userAvatar">
+                    <img src="" alt="User Avatar" id="userAvatarImg" class="avatar-img">
+                    <span id="userAvatarText" class="avatar-text">EM</span>
+                </div>
+                <div class="user-info">
+                    <div class="user-name" id="userName">Eyob Mebratu</div>
+                    <div class="user-handle" id="userHandle">@yoba</div>
+                </div>
+                <div class="more-options">
+                    <i class="fas fa-ellipsis-h"></i>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Main Content Area -->
+        <div class="main-content" id="mainContent">
+      
+            <div class="page-content" id="homePage">
+                <div class="header">
+                    <h2>Home</h2>
+                    <div class="header-actions">
+                        <button class="header-theme-toggle" id="headerThemeToggle">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="create-post">
+                    <div class="post-avatar" id="currentUserAvatar">
+                        <img src="" alt="User Avatar" id="currentUserAvatarImg" class="avatar-img">
+                        <span id="currentUserAvatarText" class="avatar-text">EM</span>
+                    </div>
+                    <div class="post-form">
+                        <textarea class="post-input" id="postInput" placeholder="What's happening?"></textarea>
+                        
+                      
+                        <div class="image-preview-container" id="imagePreviewContainer">
+                        
+                        </div>
+                        
+                        <div class="post-actions">
+                            <div class="action-icons">
+                                <button type="button" class="image-upload-btn" id="imageUploadBtn" title="Add photos">
+                                    <i class="fas fa-image"></i>
+                                </button>
+                                <input type="file" id="imageInput" accept="image/*" multiple>
+                                <i class="fas fa-poll" title="Poll"></i>
+                                <i class="far fa-smile" title="Emoji"></i>
+                                <i class="far fa-calendar-alt" title="Schedule"></i>
+                                <i class="fas fa-map-marker-alt" title="Location"></i>
+                            </div>
+                            <button class="post-btn" id="postButton" disabled>Post</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="posts-feed" id="postsFeed">
+                  
+                </div>
+            </div>
+            
+            <!-- Messages Page -->
+            <div class="page-content hidden" id="messagesPage">
+                <div class="header">
+                    <h2>Messages</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" id="newMessageBtn">
+                            <i class="fas fa-envelope"></i> New Message
+                        </button>
+                        <button class="header-theme-toggle" id="headerThemeToggleMessages">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="messages-container">
+                    <!-- Conversations List -->
+                    <div class="conversations-list" id="conversationsList">
+                        <div class="conversations-search">
+                            <input type="text" placeholder="Search conversations..." id="searchConversations">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        
+                        <div class="conversations-header">
+                            <h3>Conversations</h3>
+                            <button class="btn btn-outline btn-sm" id="markAllReadBtn">
+                                Mark all as read
+                            </button>
+                        </div>
+                        
+                        <div class="conversations" id="conversations">
+                            <!-- Conversations will be loaded here -->
+                        </div>
+                    </div>
+                    
+                    <!-- Chat Area -->
+                    <div class="chat-area" id="chatArea">
+                        <div class="chat-placeholder" id="chatPlaceholder">
+                            <div class="placeholder-content">
+                                <i class="fas fa-comments"></i>
+                                <h3>Your Messages</h3>
+                                <p>Send private messages to friends and clubs</p>
+                                <button class="btn btn-primary" id="startNewChatBtn">
+                                    <i class="fas fa-pen"></i> Start a new chat
+                                </button>
+                            </div>
+                        </div>
+                        
+                      
+                        <div class="active-chat hidden" id="activeChat">
+                            <!-- Chat Header -->
+                            <div class="chat-header">
+                                <div class="chat-user-info">
+                                    <button class="back-to-conversations" id="backToConversations">
+                                        <i class="fas fa-arrow-left"></i>
+                                    </button>
+                                    <div class="chat-user-avatar" id="chatUserAvatar">
+                                        <span id="chatUserAvatarText"></span>
+                                    </div>
+                                    <div class="chat-user-details">
+                                        <div class="chat-user-name" id="chatUserName"></div>
+                                        <div class="chat-user-status" id="chatUserStatus">Active now</div>
+                                    </div>
+                                </div>
+                                <div class="chat-actions">
+                                    <button class="chat-action-btn" title="Video call">
+                                        <i class="fas fa-video"></i>
+                                    </button>
+                                    <button class="chat-action-btn" title="Audio call">
+                                        <i class="fas fa-phone"></i>
+                                    </button>
+                                    <button class="chat-action-btn" title="More options">
+                                        <i class="fas fa-ellipsis-h"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <!-- Messages Container -->
+                            <div class="messages-wrapper">
+                                <div class="messages" id="messages">
+                                </div>
+                            </div>
+                            
+                            <!-- Message Input -->
+                            <div class="message-input-container">
+                                <div class="message-input-actions">
+                                    <button class="message-action-btn" id="attachFileBtn" title="Attach file">
+                                        <i class="fas fa-paperclip"></i>
+                                    </button>
+                                    <button class="message-action-btn" id="attachImageBtn" title="Attach image">
+                                        <i class="fas fa-image"></i>
+                                    </button>
+                                    <input type="file" id="messageFileInput" accept="*" style="display: none;">
+                                    <input type="file" id="messageImageInput" accept="image/*" style="display: none;">
+                                </div>
+                                <div class="message-input-wrapper">
+                                    <textarea 
+                                        class="message-input" 
+                                        id="messageInput" 
+                                        placeholder="Start a new message..."
+                                        rows="1"
+                                    ></textarea>
+                                    <button class="message-send-btn" id="sendMessageBtn" disabled>
+                                        <i class="fas fa-paper-plane"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Chat Info Sidebar -->
+                    <div class="chat-info-sidebar hidden" id="chatInfoSidebar">
+                        <div class="chat-info-header">
+                            <h3>Chat Info</h3>
+                            <button class="close-chat-info" id="closeChatInfo">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        <div class="chat-info-content">
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Clubs Page -->
+            <div class="page-content hidden" id="clubsPage">
+                <div class="header">
+                    <h2>Clubs & Organizations</h2>
+                    <div class="header-actions">
+                        <button class="btn btn-primary" id="createClubBtn">
+                            <i class="fas fa-plus"></i> Create Club
+                        </button>
+                        <button class="header-theme-toggle" id="headerThemeToggleClubs">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Clubs Filter/Search Bar -->
+                <div class="clubs-search-bar">
+                    <input type="text" class="search-input" id="clubSearch" placeholder="Search clubs...">
+                    <div class="clubs-filter">
+                        <select id="clubFilter">
+                            <option value="all">All Clubs</option>
+                            <option value="following">Following</option>
+                            <option value="my-clubs">My Clubs</option>
+                            <option value="academic">Academic</option>
+                            <option value="sports">Sports</option>
+                            <option value="cultural">Cultural</option>
+                            <option value="technical">Technical</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="clubs-grid" id="clubsGrid">
+                </div>
+            </div>
+            
+            <div class="page-content hidden" id="clubPage">
+                
+            </div>
+            
+            <!-- Profile Page -->
+            <div class="page-content hidden" id="profilePage">
+                <div class="header">
+                    <h2>Profile</h2>
+                    <div class="header-actions">
+                        <button class="header-theme-toggle" id="headerThemeToggleProfile">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="profile-page">
+                    <div class="profile-header">
+                        <div class="profile-banner" id="profileBanner">
+                            <input type="file" id="bannerUpload" accept="image/*" style="display: none;">
+                            <button class="edit-banner-btn" id="editBannerBtn" title="Edit banner">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                        </div>
+                        <div class="profile-avatar-container">
+                            <div class="profile-avatar" id="profileAvatar">
+                                <img src="" alt="Profile Avatar" id="profileAvatarImg" class="avatar-img">
+                                <span id="profileAvatarText" class="avatar-text">EM</span>
+                            </div>
+                            <input type="file" id="avatarUpload" accept="image/*" style="display: none;">
+                            <button class="edit-avatar-btn" id="editAvatarBtn" title="Edit profile picture">
+                                <i class="fas fa-camera"></i>
+                            </button>
+                        </div>
+                        <div class="profile-actions-container">
+                            <button class="profile-btn outline" id="shareProfileBtn">
+                                <i class="fas fa-share-alt"></i> Share
+                            </button>
+                            <button class="profile-btn danger" id="logoutBtn">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-content">
+                        <div class="profile-info">
+                            <div class="profile-name" id="profileName">Eyob Mebratu</div>
+                            <div class="profile-handle" id="profileHandle">@yoba</div>
+                            <div class="profile-bio" id="profileBio">University student passionate about campus activities and technology. Love connecting with clubs and attending campus events!</div>
+                            
+                            <div class="profile-meta">
+                                <div class="meta-item">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span id="profileLocation">Campus</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="fas fa-link"></i>
+                                    <span id="profileWebsite">bdu-info.com/yoba</span>
+                                </div>
+                                <div class="meta-item">
+                                    <i class="far fa-calendar-alt"></i>
+                                    <span id="profileJoinDate">Joined October 2023</span>
+                                </div>
+                            </div>
+                            
+                            <div class="profile-stats">
+                                <div class="stat-item" id="followingStat">
+                                    <div class="stat-number">42</div>
+                                    <div class="stat-label">Following</div>
+                                </div>
+                                <div class="stat-item" id="followersStat">
+                                    <div class="stat-number">127</div>
+                                    <div class="stat-label">Followers</div>
+                                </div>
+                            </div>
+                            
+                            <div class="profile-actions">
+                                <button class="profile-btn primary" id="editProfileBtn">
+                                    <i class="fas fa-user-edit"></i> Edit Profile
+                                </button>
+                                <button class="profile-btn outline" id="messageBtn">
+                                    <i class="fas fa-envelope"></i> Message
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="profile-tabs">
+                        <div class="profile-tab active" data-tab="posts">Posts</div>
+                        <div class="profile-tab" data-tab="replies">Replies</div>
+                        <div class="profile-tab" data-tab="media">Media</div>
+                        <div class="profile-tab" data-tab="likes">Likes</div>
+                    </div>
+                    
+                    <div class="profile-posts" id="profilePosts">
+                        <!-- User posts will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Explore Page -->
+            <div class="page-content hidden" id="explorePage">
+                <div class="header">
+                    <h2>Explore</h2>
+                    <div class="header-actions">
+                        <button class="header-theme-toggle" id="headerThemeToggleExplore">
+                            <i class="fas fa-moon"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="posts-feed">
+                    <!-- Explore content will be loaded here -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Sidebar -->
+        <div class="right-sidebar">
+            <div class="search-bar">
+                <input type="text" class="search-input" placeholder="Search BDU-Info">
+            </div>
+            
+            <div class="trending-section">
+                <h3 class="section-title">Trending at BDU</h3>
+                
+                <div class="trending-item">
+                    <div class="trending-category">Sports · Trending</div>
+                    <div class="trending-topic">#MechVsCompEng</div>
+                    <div class="trending-stats">Mechanical vs Computer Engineering football match this Friday</div>
+                </div>
+                
+                <div class="trending-item">
+                    <div class="trending-category">Campus · Trending</div>
+                    <div class="trending-topic">#RedefiningLifeClub</div>
+                    <div class="trending-stats">Weekly support group meeting tomorrow</div>
+                </div>
+                
+                <div class="trending-item">
+                    <div class="trending-category">Events · Trending</div>
+                    <div class="trending-topic">#BDULounge</div>
+                    <div class="trending-stats">Open mic night at the campus lounge</div>
+                </div>
+                
+                <div class="trending-item">
+                    <div class="trending-category">Technology · Trending</div>
+                    <div class="trending-topic">#TechClubHackathon</div>
+                    <div class="trending-stats">48-hour hackathon registration now open</div>
+                </div>
+                
+                <a href="#" class="show-more">Show more</a>
+            </div>
+            
+            <div class="who-to-follow">
+                <h3 class="section-title">Who to follow</h3>
+                
+                <div class="follow-suggestion">
+                    <div class="follow-avatar" style="background-color: #17BF63;"><i class="fas fa-heart"></i></div>
+                    <div class="follow-info">
+                        <div class="follow-name">Redefining Life Club (RDL)</div>
+                        <div class="follow-handle">@RedefiningLifeBDU</div>
+                    </div>
+                    <button class="follow-btn">Follow</button>
+                </div>
+                
+                <div class="follow-suggestion">
+                    <div class="follow-avatar" style="background-color: #1DA1F2;"><i class="fas fa-futbol"></i></div>
+                    <div class="follow-info">
+                        <div class="follow-name">BDU Athletics</div>
+                        <div class="follow-handle">@BDUAthletics</div>
+                    </div>
+                    <button class="follow-btn">Follow</button>
+                </div>
+                
+                <div class="follow-suggestion">
+                    <div class="follow-avatar" style="background-color: #E0245E;"><i class="fas fa-laptop-code"></i></div>
+                    <div class="follow-info">
+                        <div class="follow-name">Technology Club</div>
+                        <div class="follow-handle">@BDUTechClub</div>
+                    </div>
+                    <button class="follow-btn">Follow</button>
+                </div>
+                
+                <a href="#" class="show-more">Show more</a>
+            </div>
+        </div>
+        
+        <!-- Bottom Navigation (Mobile) -->
+        <div class="bottom-nav">
+            <ul class="bottom-nav-menu">
+                <li><a href="#" class="active" data-page="home"><i class="fas fa-home"></i><span>Home</span></a></li>
+                <li><a href="#" data-page="explore"><i class="fas fa-hashtag"></i><span>Explore</span></a></li>
+                <li><a href="#" data-page="notifications"><i class="fas fa-bell"></i><span>Alerts</span></a></li>
+                <li><a href="#" data-page="clubs"><i class="fas fa-users"></i><span>Clubs</span></a></li>
+                <li><a href="#" data-page="profile"><i class="fas fa-user"></i><span>Profile</span></a></li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Register Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Create your account</h3>
+                <button class="close-modal" id="closeRegisterModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="registerForm">
+                    <div class="form-group">
+                        <label for="registerName">Full name</label>
+                        <input type="text" id="registerName" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerUsername">Username</label>
+                        <input type="text" id="registerUsername" placeholder="Choose a username" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" placeholder="Create a password" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerRole">You are a:</label>
+                        <select id="registerRole" required>
+                            <option value="">Select role</option>
+                            <option value="student">Student</option>
+                            <option value="club-leader">Club Leader</option>
+                            <option value="faculty">Faculty Member</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary">Sign up</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Edit Profile Modal -->
+    <div class="modal-overlay" id="editProfileModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>Edit Profile</h3>
+                <button class="close-modal" id="closeEditProfileModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="editProfileForm">
+                    <div class="form-group">
+                        <label for="editName">Full name</label>
+                        <input type="text" id="editName" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editBio">Bio</label>
+                        <textarea id="editBio" placeholder="Tell us about yourself" rows="3"></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editLocation">Location</label>
+                        <input type="text" id="editLocation" placeholder="Your location">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="editWebsite">Website</label>
+                        <input type="url" id="editWebsite" placeholder="Your website">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Profile Picture</label>
+                        <div class="avatar-preview">
+                            <div class="preview-avatar" id="previewAvatar">
+                                <img src="" alt="Preview" id="previewAvatarImg" class="avatar-img">
+                                <span id="previewAvatarText" class="avatar-text"></span>
+                            </div>
+                            <button type="button" class="btn btn-outline" id="changeAvatarBtn">
+                                <i class="fas fa-camera"></i> Change Picture
+                            </button>
+                        </div>
+                        <input type="file" id="editAvatarUpload" accept="image/*" style="display: none;">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Banner Image</label>
+                        <div class="banner-preview">
+                            <div class="preview-banner" id="previewBanner"></div>
+                            <button type="button" class="btn btn-outline" id="changeBannerBtn">
+                                <i class="fas fa-camera"></i> Change Banner
+                            </button>
+                        </div>
+                        <input type="file" id="editBannerUpload" accept="image/*" style="display: none;">
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    
+  <!-- Edit Club Modal -->
+<div class="modal-overlay" id="editClubModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Edit Club</h3>
+            <button class="close-modal" id="closeEditClubModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="editClubForm">
+                <div class="form-group">
+                    <label for="editClubName">Club Name *</label>
+                    <input type="text" id="editClubName" placeholder="Enter club name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editClubDescription">Description *</label>
+                    <textarea id="editClubDescription" placeholder="Describe your club's purpose, activities, and goals..." rows="4" required></textarea>
+                    <small class="char-count">Max 500 characters</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editClubCategory">Category *</label>
+                    <select id="editClubCategory" required>
+                        <option value="">Select category</option>
+                        <option value="academic">Academic</option>
+                        <option value="sports">Sports</option>
+                        <option value="cultural">Cultural</option>
+                        <option value="technical">Technical</option>
+                        <option value="social">Social</option>
+                        <option value="religious">Religious</option>
+                        <option value="community">Community Service</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="editClubEmail">Contact Email</label>
+                    <input type="email" id="editClubEmail" placeholder="club@bdu.edu.et">
+                </div>
+                
+                <div class="form-group">
+                    <label for="editClubWebsite">Website</label>
+                    <input type="url" id="editClubWebsite" placeholder="https://">
+                </div>
+                
+                <div class="form-group">
+                    <label>Club Logo</label>
+                    <div class="club-logo-preview">
+                        <div class="logo-preview" id="editLogoPreview">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <button type="button" class="btn btn-outline" id="editClubLogoBtn">
+                            <i class="fas fa-camera"></i> Change Logo
+                        </button>
+                    </div>
+                    <input type="file" id="editClubLogoUpload" accept="image/*" style="display: none;">
+                </div>
+                
+                <div class="form-group">
+                    <label for="editClubMeetingTime">Regular Meeting Time</label>
+                    <input type="text" id="editClubMeetingTime" placeholder="e.g., Every Monday 4:00 PM">
+                </div>
+                
+                <div class="form-group">
+                    <label for="editClubLocation">Meeting Location</label>
+                    <input type="text" id="editClubLocation" placeholder="e.g., Main Campus, Room 205">
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="editClubPublic">
+                    <label for="editClubPublic">Make club public (visible to all users)</label>
+                </div>
+                
+                <div class="form-group">
+                    <input type="hidden" id="editClubId">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                    <button type="button" class="btn btn-danger" id="deleteClubBtn" style="margin-left: 10px;">
+                        <i class="fas fa-trash"></i> Delete Club
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+    
+    <!-- New Message Modal -->
+    <div class="modal-overlay" id="newMessageModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h3>New Message</h3>
+                <button class="close-modal" id="closeNewMessageModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="new-message-search">
+                    <input type="text" id="newMessageSearch" placeholder="Search users and clubs...">
+                    <i class="fas fa-search"></i>
+                </div>
+                
+                <div class="search-results" id="searchResults">
+                    <!-- Search results will appear here -->
+                </div>
+                
+                <div class="selected-recipients" id="selectedRecipients">
+                    <!-- Selected recipients will appear here -->
+                </div>
+                
+                <div class="message-composer">
+                    <textarea 
+                        id="newMessageText" 
+                        placeholder="Start a new message..." 
+                        rows="4"
+                    ></textarea>
+                    <div class="message-composer-actions">
+                        <button class="btn btn-outline" id="attachToMessageBtn">
+                            <i class="fas fa-paperclip"></i> Attach
+                        </button>
+                        <button class="btn btn-primary" id="sendNewMessageBtn" disabled>
+                            Send Message
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+   <!-- Create Club Modal -->
+<div class="modal-overlay" id="createClubModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>Create New Club</h3>
+            <button class="close-modal" id="closeCreateClubModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <form id="createClubForm">
+                <div class="form-group">
+                    <label for="clubName">Club Name *</label>
+                    <input type="text" id="clubName" placeholder="Enter club name" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="clubHandle">Club Handle *</label>
+                    <div class="input-with-prefix">
+                        <span class="prefix">@</span>
+                        <input type="text" id="clubHandle" placeholder="clubhandle" required>
+                    </div>
+                    <small class="helper-text">3-20 characters, letters, numbers, and hyphens only</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="clubCategory">Category *</label>
+                    <select id="clubCategory" required>
+                        <option value="">Select category</option>
+                        <option value="academic">Academic</option>
+                        <option value="sports">Sports</option>
+                        <option value="cultural">Cultural</option>
+                        <option value="technical">Technical</option>
+                        <option value="social">Social</option>
+                        <option value="religious">Religious</option>
+                        <option value="community">Community Service</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="clubDescription">Description *</label>
+                    <textarea id="clubDescription" placeholder="Describe your club's purpose, activities, and goals..." rows="4" required></textarea>
+                    <small class="char-count">0/500 characters</small>
+                </div>
+                
+                <div class="form-group">
+                    <label for="clubEmail">Contact Email</label>
+                    <input type="email" id="clubEmail" placeholder="club@bdu.edu.et">
+                </div>
+                
+                <div class="form-group">
+                    <label for="clubWebsite">Website</label>
+                    <input type="url" id="clubWebsite" placeholder="https://">
+                </div>
+                
+                <div class="form-group">
+                    <label>Club Logo</label>
+                    <div class="club-logo-preview">
+                        <div class="logo-preview" id="logoPreview">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <button type="button" class="btn btn-outline" id="uploadClubLogoBtn">
+                            <i class="fas fa-camera"></i> Upload Logo
+                        </button>
+                    </div>
+                    <input type="file" id="clubLogoUpload" accept="image/*" style="display: none;">
+                </div>
+                
+                <div class="form-group">
+                    <label for="clubMeetingTime">Regular Meeting Time</label>
+                    <input type="text" id="clubMeetingTime" placeholder="e.g., Every Monday 4:00 PM">
+                </div>
+                
+                <div class="form-group">
+                    <label for="clubLocation">Meeting Location</label>
+                    <input type="text" id="clubLocation" placeholder="e.g., Main Campus, Room 205">
+                </div>
+                
+                <div class="form-group checkbox-group">
+                    <input type="checkbox" id="clubPublic" checked>
+                    <label for="clubPublic">Make club public (visible to all users)</label>
+                </div>
+                
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-plus"></i> Create Club
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</html>
